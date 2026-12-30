@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" class="booting notranslate" translate="no">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Were Born Equal: Gender Inequality, Violence and Femicide</title>
+<meta name="description" content="An open-access research platform mapping women killed by husbands, partners and family members in Turkey (2008–2025), alongside femicide, gender inequality, education and culture across the world. By Dr. Semiha B. Sekerli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css?v=20261230k">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="blood" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" result="goo"/>
+    <feGaussianBlur in="goo" stdDeviation="2.5" result="soft"/>
+    <feSpecularLighting in="soft" surfaceScale="5" specularConstant="0.85" specularExponent="28" lighting-color="#ff8f8f" result="spec">
+      <feDistantLight azimuth="235" elevation="50"/>
+    </feSpecularLighting>
+    <feComposite in="spec" in2="goo" operator="in" result="shine"/>
+    <feComposite in="goo" in2="shine" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0"/>
+  </filter>
+</svg>
+
+<div class="chooser" id="chooser" hidden role="dialog" aria-modal="true" aria-labelledby="chooser-q">
+  <div class="chooser-box">
+    <p class="chooser-kicker">Eşit Doğduk · We Were Born Equal</p>
+    <h2 id="chooser-q">Hangi dilde devam etmek istersiniz?<br><span>How would you like to continue?</span></h2>
+    <div class="chooser-buttons">
+      <button data-choose="tr">Türkçe</button>
+      <button data-choose="en">English</button>
+    </div>
+  </div>
+</div>
+
+<div class="intro" id="intro" hidden aria-live="polite">
+  <div class="drips" aria-hidden="true"></div>
+  <div class="intro-text">
+    <p class="l l1" data-l1></p>
+    <p class="l l2" data-l2></p>
+    <p class="l l3" data-l3></p>
+    <p class="l count" data-count></p>
+  </div>
+  <div class="intro-aware">
+    <p class="a a1" data-aw1></p>
+    <p class="a a2" data-aw2></p>
+    <p class="a a3" data-aw3></p>
+    <p class="a a4" data-aw4></p>
+    <p class="a src" data-awsrc></p>
+    <button class="a go" data-go></button>
+  </div>
+  <button class="skip">Skip</button>
+</div>
+
+<div class="topbar">
+  <a href="https://semihasekerli.com/" class="back-link" data-i18n="back">&larr; Back to Portfolio</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">EN</button>
+    <button data-lang="tr" aria-pressed="false">TR</button>
+  </div>
+</div>
+
+<header class="hero">
+  <p class="researcher">Dr. Semiha B. Sekerli, Ph.D.</p>
+  <p class="role" data-i18n="role">Education researcher &amp; data scientist</p>
+  <h1 data-i18n="title">We Were Born Equal</h1>
+  <p class="subtitle" data-i18n="subtitle">Women killed by husbands, partners and family members: Turkey 2008–2025, and the world</p>
+  <p class="lead" data-i18n="intro">An open-access research platform. Every mark on the Turkey map is a woman with a name. The world map asks a bigger question: does education protect women, or does culture matter more?</p>
+  <div class="hero-buttons">
+    <a href="#cite" class="btn" data-i18n="citeBtn">Cite This Work</a>
+    <a href="#about" class="btn btn-ghost" data-i18n="aboutBtn">About the Researcher</a>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="world" aria-selected="true" data-i18n="tabWorld">The World</button>
+    <button role="tab" data-tab="turkey" aria-selected="false" data-i18n="tabTurkey">Turkey</button>
+    <button role="tab" data-tab="patterns" aria-selected="false" data-i18n="tabPatterns">The Big Pattern</button>
+  </nav>
+</header>
+
+<main>
+
+
+<!-- ===================== WORLD ===================== -->
+<section class="tab-panel" id="panel-world" role="tabpanel">
+  <div class="grid">
+    <div class="map-card">
+      <p class="map-hint" data-i18n="worldHint">Click a country to see its numbers</p>
+      <div id="globe" class="globe" role="img" aria-label="Rotating globe. Drag to turn it, click a country."></div>
+    </div>
+    <aside class="side">
+      <div class="card" id="world-card">
+        <h3 data-i18n="worldTitle">Gender inequality around the world</h3>
+        <p class="small" data-i18n="worldText"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== TURKEY ===================== -->
+<section class="tab-panel" id="panel-turkey" role="tabpanel" hidden>
+<section class="tr-overview">
+  <h2 data-i18n="trOvTitle">Turkey: equal on paper?</h2>
+  <p class="tr-ov-lead" data-i18n="trOvLead"></p>
+  <div class="aware-stats" id="tr-ov-stats"></div>
+  <div class="tr-charts">
+    <div class="card"><h3 data-i18n="trTrendTitle">Gender Inequality Index, 1990–2023</h3><p class="small" data-i18n="trTrendSub"></p><div id="tr-trend" class="chart"></div></div>
+    <div class="card"><h3 data-i18n="trGapTitle">Women and men, 2023</h3><p class="small" data-i18n="trGapSub"></p><div id="tr-gap" class="chart"></div></div>
+  </div>
+  <p class="small" data-i18n="w_src"></p>
+</section>
+<section class="aware" id="aware">
+  <h2 data-i18n="awTitle">Violence is not only killing</h2>
+  <div class="aware-stats">
+    <div><b>44%</b><span data-i18n="awStat1">emotional violence</span></div>
+    <div><b>36%</b><span data-i18n="awStat2">physical violence</span></div>
+    <div><b>30%</b><span data-i18n="awStat3">economic violence</span></div>
+    <div><b>12%</b><span data-i18n="awStat4">sexual violence</span></div>
+  </div>
+  <p class="aware-body" data-i18n="awBody"></p>
+  <div class="aware-stats data" id="aware-data"></div>
+  <p class="small" data-i18n="awSource"></p>
+</section>
+<section class="entry" id="tr-entry">
+  <h2 data-i18n="entryTitle">Where inequality ends</h2>
+  <p class="tr-ov-lead" data-i18n="entryLead"></p>
+  <div class="entry-cards">
+    <button class="entry-card" data-enter="killed"><b data-i18n="entryKilled">Women killed</b><span data-i18n="entryKilledSub"></span></button>
+    <button class="entry-card" data-enter="injured"><b data-i18n="entryInjured">Women who survived violence</b><span data-i18n="entryInjuredSub"></span></button>
+  </div>
+</section>
+<div id="tr-explore" hidden>
+  <div class="controls">
+    <div>
+      <p class="label" data-i18n="showLabel">Show</p>
+      <div class="chips datasets" id="datasets"></div>
+    </div>
+    <div>
+      <p class="label" data-i18n="selectYear">Select year</p>
+      <div class="years" id="years"></div>
+    </div>
+    <div>
+      <p class="label" data-i18n="killedBy">Killed by</p>
+      <div class="chips" id="groups"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="map-card">
+      <p class="map-hint" data-i18n="mapHint">Click any province to see the women killed there</p>
+      <div id="tr-map" class="map"></div>
+    </div>
+    <aside class="side">
+      <div class="card" id="tr-summary"></div>
+      <div class="card">
+        <h3 data-i18n="legend">Legend</h3>
+        <p class="small" data-i18n="legendText">Number of women killed</p>
+        <div class="legend-bar"></div>
+        <div class="legend-scale" id="tr-legend"></div>
+      </div>
+      <div class="card" id="tr-top"></div>
+    </aside>
+  </div>
+</div>
+</section>
+
+
+<!-- ===================== PATTERNS ===================== -->
+<section class="tab-panel" id="panel-patterns" role="tabpanel" hidden>
+  <div class="card wide">
+    <h3 data-i18n="patternsTitle">Does gender equality on paper mean that women are safe at home?</h3>
+    <p data-i18n="patternsText"></p>
+    <figure class="pattern"><img src="img/chart1-equality-vs-safety.png?v=20261230k" alt="Scatter plot: Gender Inequality Index and women killed by a partner or family member, 74 countries" loading="lazy"><figcaption data-i18n="pat1"></figcaption></figure>
+    <figure class="pattern"><img src="img/chart2-who-reports.png" alt="Stacked bars: which countries have UN data on who killed the women" loading="lazy"><figcaption data-i18n="pat2"></figcaption></figure>
+    <figure class="pattern"><img src="img/chart3-turkiye.png" alt="Line charts: Turkey's Gender Inequality Index and women killed per year, 2015 to 2024" loading="lazy"><figcaption data-i18n="pat3"></figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== ACCORDIONS ===================== -->
+<section class="info">
+  <details class="accordion">
+    <summary data-i18n="defsTitle">Variable Definitions</summary>
+    <div class="acc-body" data-i18n-html="defsBody"></div>
+  </details>
+  <details class="accordion">
+    <summary data-i18n="srcTitle">Data Sources &amp; Limitations</summary>
+    <div class="acc-body" data-i18n-html="srcBody"></div>
+  </details>
+</section>
+
+<section class="block" id="cite">
+  <h2 data-i18n="citeTitle">Cite This Work</h2>
+  <p class="small center" data-i18n="citeText">If you use this platform in your research, please cite it as follows:</p>
+  <div class="cite-box"><span class="cite-label">APA 7th Edition:</span><button class="copy" data-copy="apa" data-i18n="copy">Copy</button>
+    <p id="apa">Sekerli, S. B. (2026). <em>We were born equal: Gender inequality, violence against women and femicide in Turkey (2008–2026) and the world</em> [Interactive data visualization]. https://semihasekerli.github.io/femicide-map/</p></div>
+</section>
+
+<section class="block" id="about">
+  <h2 data-i18n="aboutTitle">About the Researcher</h2>
+  <p data-i18n-html="aboutP1"></p>
+  <p data-i18n-html="aboutP2"></p>
+  <div class="hero-buttons"><a class="btn" href="https://semihasekerli.com/" data-i18n="portfolio">View Full Portfolio</a></div>
+</section>
+
+<footer class="footer">
+  <p data-i18n-html="memorial"></p>
+  <p class="small" data-i18n-html="removal"></p>
+  <p class="small">&copy; 2026 Dr. Semiha B. Sekerli</p>
+</footer>
+
+</main>
+
+<!-- province modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <h2 id="modal-title"></h2>
+    <p class="small" id="modal-sub"></p>
+    <div id="modal-list"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+<script src="data/tr-geo.js?v=20261230k"></script>
+<script src="data/world-topo.js?v=20261230k"></script>
+<script src="data/world.js?v=20261230k"></script>
+<script src="data/femicide-world.js?v=20261230k"></script>
+<script src="data/cases.js?v=20261230k"></script>
+<script src="data/injured.js?v=20261230k"></script>
+<script src="js/i18n.js?v=20261230k"></script>
+<script src="js/app.js?v=20261230k"></script>
+</body>
+</html>
